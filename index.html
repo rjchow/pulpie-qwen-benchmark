@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pulpie vs Qwen Extraction Benchmark</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Extraction benchmark</p>
+        <h1>Pulpie vs Qwen</h1>
+      </div>
+      <div class="run-meta" id="run-meta"></div>
+    </header>
+
+    <main class="layout">
+      <section class="summary" aria-label="Summary">
+        <article class="finding-card">
+          <span class="metric-label">Controlled</span>
+          <strong id="synthetic-verdict">-</strong>
+          <span id="synthetic-metrics">-</span>
+        </article>
+        <article class="finding-card">
+          <span class="metric-label">Live pages</span>
+          <strong id="live-verdict">-</strong>
+          <span id="live-metrics">-</span>
+        </article>
+        <article class="finding-card">
+          <span class="metric-label">128k check</span>
+          <strong>CNA recovered at 128k</strong>
+          <span>57,316 prompt tokens; 204.83s steady-state Qwen run.</span>
+        </article>
+      </section>
+
+      <aside class="sidebar" aria-label="Cases">
+        <div class="dataset-tabs" role="tablist" aria-label="Datasets">
+          <button id="tab-live" class="tab active" type="button" data-dataset="live">Live</button>
+          <button id="tab-synthetic" class="tab" type="button" data-dataset="synthetic">Controlled</button>
+        </div>
+        <label class="search-label" for="case-search">Filter</label>
+        <input id="case-search" class="search" type="search" placeholder="Title, language, site">
+        <div id="case-list" class="case-list"></div>
+      </aside>
+
+      <section class="workspace" aria-live="polite">
+        <header class="case-header">
+          <div>
+            <p class="eyebrow" id="case-language">-</p>
+            <h2 id="case-title">-</h2>
+          </div>
+          <a id="source-link" class="source-link" href="#" target="_blank" rel="noreferrer">Open source</a>
+        </header>
+
+        <section class="case-note" id="case-note"></section>
+        <section class="metrics-grid" id="metrics-grid"></section>
+
+        <section class="screenshot-wrap" id="screenshot-wrap" hidden>
+          <img id="screenshot" alt="Captured page screenshot">
+        </section>
+
+        <section class="compare-toolbar" aria-label="Comparison controls">
+          <label>
+            Left
+            <select id="left-select"></select>
+          </label>
+          <label>
+            Right
+            <select id="right-select"></select>
+          </label>
+        </section>
+
+        <section class="compare-grid">
+          <article class="pane">
+            <header>
+              <h3 id="left-title">-</h3>
+              <button class="copy-button" type="button" data-side="left" title="Copy left pane">Copy</button>
+            </header>
+            <pre id="left-pane"></pre>
+          </article>
+          <article class="pane">
+            <header>
+              <h3 id="right-title">-</h3>
+              <button class="copy-button" type="button" data-side="right" title="Copy right pane">Copy</button>
+            </header>
+            <pre id="right-pane"></pre>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
