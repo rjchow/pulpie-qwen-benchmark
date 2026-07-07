@@ -28,6 +28,14 @@ body {
   color: var(--ink);
 }
 
+body.locked .layout {
+  display: none;
+}
+
+body:not(.locked) .unlock {
+  display: none;
+}
+
 button,
 input,
 select {
@@ -82,6 +90,72 @@ select {
     "sidebar workspace";
   gap: 18px;
   padding: 18px;
+}
+
+.unlock {
+  min-height: calc(100vh - 92px);
+  display: grid;
+  place-items: start center;
+  padding: 48px 18px;
+}
+
+.unlock-card {
+  width: min(520px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.unlock-card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.unlock-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.unlock-card label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.unlock-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.unlock-row input {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.unlock-row button {
+  min-height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.unlock-error {
+  min-height: 20px;
+  margin: 10px 0 0 !important;
+  color: #9a2d1f !important;
 }
 
 .summary {

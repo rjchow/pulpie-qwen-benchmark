@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const data = window.BENCHMARK_DATA;
+  function startBenchmarkApp(data) {
   const state = {
     dataset: "live",
     selectedId: null,
@@ -318,4 +318,73 @@
   const first = selectedRow();
   [state.left, state.right] = defaultPair(first);
   render();
+  }
+
+  function base64ToBytes(value) {
+    const binary = atob(value);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return bytes;
+  }
+
+  async function decryptPayload(password) {
+    const payload = window.ENCRYPTED_BENCHMARK_DATA;
+    const encodedPassword = new TextEncoder().encode(password);
+    const keyMaterial = await crypto.subtle.importKey(
+      "raw",
+      encodedPassword,
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    const key = await crypto.subtle.deriveKey(
+      {
+        name: "PBKDF2",
+        salt: base64ToBytes(payload.salt),
+        iterations: payload.iterations,
+        hash: "SHA-256",
+      },
+      keyMaterial,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plaintext = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: base64ToBytes(payload.iv) },
+      key,
+      base64ToBytes(payload.ciphertext)
+    );
+    return JSON.parse(new TextDecoder().decode(plaintext));
+  }
+
+  function setupUnlock() {
+    const form = document.getElementById("unlock-form");
+    const input = document.getElementById("unlock-password");
+    const error = document.getElementById("unlock-error");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      error.textContent = "Decrypting...";
+      const submit = form.querySelector("button");
+      submit.disabled = true;
+      try {
+        const data = await decryptPayload(input.value);
+        input.value = "";
+        document.body.classList.remove("locked");
+        error.textContent = "";
+        startBenchmarkApp(data);
+      } catch (exception) {
+        error.textContent = "Password did not decrypt the benchmark data.";
+        submit.disabled = false;
+      }
+    });
+  }
+
+  if (window.BENCHMARK_DATA) {
+    document.body.classList.remove("locked");
+    startBenchmarkApp(window.BENCHMARK_DATA);
+  } else {
+    setupUnlock();
+  }
 })();
